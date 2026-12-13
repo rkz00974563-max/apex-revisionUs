@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>apex-revisonUs — American K-12 & Global Revision Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+      * {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+
+      body.theme-hot-pink-orange {
+        --bg-page: #fff5f8;
+        --bg-card: #ffffff;
+        --bg-soft: #ffe4ee;
+        --text-main: #2a0d1a;
+        --text-muted: #7a3b55;
+        --accent: #ff1493;
+        --accent-2: #ff6b00;
+        --accent-text: #ffffff;
+        --border-soft: #ffc2da;
+        --glow: 0 12px 30px -8px rgba(255, 20, 147, 0.28);
+      }
+
+      body.theme-baby-pink-teal {
+        --bg-page: #fff8fb;
+        --bg-card: #ffffff;
+        --bg-soft: #e6fbf9;
+        --text-main: #12262b;
+        --text-muted: #4b6b72;
+        --accent: #f48fb1;
+        --accent-2: #00d2c6;
+        --accent-text: #0d2226;
+        --border-soft: #b2ebe6;
+        --glow: 0 12px 30px -8px rgba(0, 210, 198, 0.32);
+      }
+
+      body.theme-black-gold {
+        --bg-page: #0b0b0f;
+        --bg-card: #15151d;
+        --bg-soft: #211f2b;
+        --text-main: #f9f6ee;
+        --text-muted: #b8ae94;
+        --accent: #eab308;
+        --accent-2: #f59e0b;
+        --accent-text: #111111;
+        --border-soft: #36301e;
+        --glow: 0 12px 30px -8px rgba(234, 179, 8, 0.28);
+      }
+
+      body.theme-navy-silver {
+        --bg-page: #0a1428;
+        --bg-card: #12213d;
+        --bg-soft: #1b3058;
+        --text-main: #f1f5f9;
+        --text-muted: #a3b8d4;
+        --accent: #cbd5e1;
+        --accent-2: #60a5fa;
+        --accent-text: #0a1428;
+        --border-soft: #2b4575;
+        --glow: 0 12px 30px -8px rgba(148, 163, 184, 0.25);
+      }
+
+      body {
+        background-color: var(--bg-page);
+        color: var(--text-main);
+        transition: background-color 0.35s ease, color 0.35s ease;
+      }
+
+      .apex-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-soft);
+        box-shadow: var(--glow);
+        transition: transform 0.22s ease, box-shadow 0.22s ease,
+          background-color 0.3s ease;
+      }
+
+      .apex-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .apex-soft {
+        background-color: var(--bg-soft);
+        border: 1px solid var(--border-soft);
+      }
+
+      .apex-muted {
+        color: var(--text-muted);
+      }
+
+      .apex-btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: var(--accent-text);
+        transition: transform 0.18s ease, filter 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+
+      .apex-btn-primary:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+      }
+
+      .glitter-badge {
+        background: linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0.15) 20%,
+          rgba(255, 255, 255, 0.7) 50%,
+          rgba(255, 255, 255, 0.15) 80%
+        );
+        background-size: 200% 100%;
+        animation: glitterShift 2.8s linear infinite;
+      }
+
+      @keyframes glitterShift {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+
+      .smooth-fade {
+        animation: fadeSlide 0.28s ease-out;
+      }
+
+      @keyframes fadeSlide {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body class="theme-hot-pink-orange min-h-screen antialiased">
+    <!-- ONBOARDING WIZARD -->
+    <div
+      id="onboardingScreen"
+      class="min-h-screen flex items-center justify-center p-4 md:p-8"
+    >
+      <div
+        class="w-full max-w-4xl apex-card rounded-3xl p-6 md:p-10 smooth-fade"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-11 h-11 rounded-2xl apex-btn-primary flex items-center justify-center font-extrabold text-lg shadow-md"
+            >
+              A+
+            </div>
+            <div>
+              <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">
+                apex-revisonUs
+              </h1>
+              <p class="text-xs md:text-sm apex-muted">
+                American K–12 Curriculum, Chapters, Revision Papers & Crunch Hub
+              </p>
+            </div>
+          </div>
+          <div
+            class="flex items-center gap-2 text-xs font-bold px-3.5 py-2 rounded-full apex-soft"
+          >
+            <span id="stepIndicator">Step 1 of 3</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 rounded-full apex-soft overflow-hidden mb-8">
+          <div
+            id="onboardingProgress"
+            class="h-full apex-btn-primary transition-all duration-300"
+            style="width: 33.33%"
+          ></div>
+        </div>
+
+        <!-- STEP 1: COUNTRY -->
+        <div id="step1Panel" class="space-y-5">
+          <div>
+            <h2 class="text-xl md:text-2xl font-extrabold">
+              1. Which Country Are You Studying In?
+            </h2>
+            <p class="text-sm apex-muted mt-1">
+              Loads the exact American curriculum subjects plus your country's
+              mandatory/regional subjects and chapters.
+            </p>
+          </div>
+          <div
+            id="countryGrid"
+            class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-h-[380px] overflow-y-auto pr-1"
+          ></div>
+          <div class="flex justify-end pt-2">
+            <button
+              onclick="goToStep(2)"
+              class="apex-btn-primary px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2"
+            >
+              Next: Girl or Boy & Theme
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: BOY OR GIRL & THEME -->
+        <div id="step2Panel" class="hidden space-y-6">
+          <div>
+            <h2 class="text-xl md:text-2xl font-extrabold">
+              2. Are You a Girl or a Boy? Pick Your Theme
+            </h2>
+            <p class="text-sm apex-muted mt-1">
+              Choose your style—Hot Pink & Orange or Baby Pink & Glitter Teal
+              for girls; Black & Gold or Navy & Silver for boys.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Girl Column -->
+            <div class="apex-soft rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-base flex items-center gap-2">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i> Girl Themes
+                </span>
+                <span
+                  class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-pink-700"
+                  >2 Palettes</span
+                >
+              </div>
+              <button
+                type="button"
+                onclick="selectTheme('girl', 'theme-hot-pink-orange')"
+                id="themeBtn-theme-hot-pink-orange"
+                class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-center justify-between bg-white text-slate-900"
+              >
+                <div>
+                  <div class="font-bold text-sm">Hot Pink & Sunset Orange</div>
+                  <div class="text-xs text-slate-500">
+                    Vibrant bold pink & warm orange energy
+                  </div>
+                </div>
+                <div class="flex -space-x-1.5">
+                  <span
+                    class="w-6 h-6 rounded-full bg-[#ff1493] border-2 border-white"
+                  ></span>
+                  <span
+                    class="w-6 h-6 rounded-full bg-[#ff6b00] border-2 border-white"
+                  ></span>
+                </div>
+              </button>
+              <button
+                type="button"
+                onclick="selectTheme('girl', 'theme-baby-pink-teal')"
+                id="themeBtn-theme-baby-pink-teal"
+                class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-center justify-between bg-white text-slate-900"
+              >
+                <div>
+                  <div class="font-bold text-sm flex items-center gap-1.5">
+                    Baby Pink & Glitter Teal
+                    <span
+                      class="text-[10px] px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 glitter-badge"
+                      >GLITTER</span
+                    >
+                  </div>
+                  <div class="text-xs text-slate-500">
+                    Soft blush pink & sparkling aqua teal
+                  </div>
+                </div>
+                <div class="flex -space-x-1.5">
+                  <span
+                    class="w-6 h-6 rounded-full bg-[#f48fb1] border-2 border-white"
+                  ></span>
+                  <span
+                    class="w-6 h-6 rounded-full bg-[#00d2c6] border-2 border-white"
+                  ></span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Boy Column -->
+            <div class="apex-soft rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-base flex items-center gap-2">
+                  <i data-lucide="shield" class="w-4 h-4"></i> Boy Themes
+                </span>
+                <span
+                  class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-amber-300"
+                  >2 Palettes</span
+                >
+              </div>
+              <button
+                type="button"
+                onclick="selectTheme('boy', 'theme-black-gold')"
+                id="themeBtn-theme-black-gold"
+                class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-center justify-between bg-zinc-950 text-amber-50"
+              >
+                <div>
+                  <div class="font-bold text-sm">
+                    Obsidian Black & Luxury Gold
+                  </div>
+                  <div class="text-xs text-amber-200/70">
+                    Dark carbon mode & crisp gold accents
+                  </div>
+                </div>
+                <div class="flex -space-x-1.5">
+                  <span
+                    class="w-6 h-6 rounded-full bg-[#0b0b0f] border-2 border-amber-400"
+                  ></span>
+                  <span
+                    class="w-6 h-6 rounded-full bg-[#eab308] border-2 border-zinc-900"
+                  ></span>
+                </div>
+              </button>
+              <button
+                type="button"
+                onclick="selectTheme('boy', 'theme-navy-silver')"
+                id="themeBtn-theme-navy-silver"
+                class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-center justify-between bg-[#0a1428] text-slate-100"
+              >
+                <div>
+                  <div class="font-bold text-sm">
+                    Navy Blue & Metallic Silver
+                  </div>
+                  <div class="text-xs text-slate-300/80">
+                    Deep navy academic mode & cool silver
+                  </div>
+                </div>
+                <div class="flex -space-x-1.5">
+                  <span
+                    class="w-6 h-6 rounded-full bg-[#0a1428] border-2 border-slate-300"
+                  ></span>
+                  <span
+                    class="w-6 h-6 rounded-full bg-[#cbd5e1] border-2 border-[#0a1428]"
+                  ></span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button
+              onclick="goToStep(1)"
+              class="px-5 py-3 rounded-2xl font-bold text-sm apex-soft flex items-center gap-2"
+            >
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+            </button>
+            <button
+              onclick="goToStep(3)"
+              class="apex-btn-primary px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2"
+            >
+              Next: Age, Stage & Subjects
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: AGE, STAGE & SUBJECTS -->
+        <div id="step3Panel" class="hidden space-y-6">
+          <div>
+            <h2 class="text-xl md:text-2xl font-extrabold">
+              3. Your Age, School Stage & Subjects
+            </h2>
+            <p class="text-sm apex-muted mt-1">
+              Select your age and stage (Elementary, Middle School, or High
+              School) to load all chapters and revision papers.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="apex-soft rounded-2xl p-4">
+              <label
+                class="block text-xs font-extrabold uppercase tracking-wider apex-muted mb-2"
+                >Your Age</label
+              >
+              <div class="flex items-center gap-4">
+                <input
+                  id="ageInput"
+                  type="range"
+                  min="5"
+                  max="18"
+                  value="15"
+                  oninput="updateAgeLabel(this.value)"
+                  class="w-full accent-pink-500 cursor-pointer"
+                />
+                <span
+                  id="ageDisplay"
+                  class="text-2xl font-extrabold min-w-[68px] text-center py-1.5 px-3 rounded-xl apex-card"
+                  >15 yrs</span
+                >
+              </div>
+            </div>
+
+            <div class="apex-soft rounded-2xl p-4">
+              <label
+                class="block text-xs font-extrabold uppercase tracking-wider apex-muted mb-2"
+                >School Stage</label
+              >
+              <div class="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  onclick="selectStage('elementary')"
+                  id="stageBtn-elementary"
+                  class="stage-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition"
+                >
+                  Elementary<br /><span class="opacity-75 font-normal"
+                    >Grades K–5</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  onclick="selectStage('middle')"
+                  id="stageBtn-middle"
+                  class="stage-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition"
+                >
+                  Middle<br /><span class="opacity-75 font-normal"
+                    >Grades 6–8</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  onclick="selectStage('high')"
+                  id="stageBtn-high"
+                  class="stage-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition"
+                >
+                  High School<br /><span class="opacity-75 font-normal"
+                    >Grades 9–12</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="apex-soft rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span
+                class="text-xs font-extrabold uppercase tracking-wider apex-muted"
+              >
+                Subjects Supported in
+                <span id="step3CountryName" class="underline">Qatar</span>
+                (<span id="selectedSubjectCount">0</span> selected)
+              </span>
+              <button
+                type="button"
+                onclick="toggleAllSubjects(true)"
+                class="text-xs font-bold underline"
+              >
+                Select All
+              </button>
+            </div>
+            <div
+              id="onboardingSubjectsList"
+              class="flex flex-wrap gap-2 max-h-40 overflow-y-auto"
+            ></div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button
+              onclick="goToStep(2)"
+              class="px-5 py-3 rounded-2xl font-bold text-sm apex-soft flex items-center gap-2"
+            >
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+            </button>
+            <button
+              onclick="launchDashboard()"
+              class="apex-btn-primary px-7 py-3.5 rounded-2xl font-extrabold text-sm flex items-center gap-2 shadow-lg"
+            >
+              Boom — Enter apex-revisonUs
+              <i data-lucide="zap" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN APPLICATION -->
+    <div id="mainApp" class="hidden min-h-screen flex flex-col">
+      <!-- Top Header -->
+      <header
+        class="sticky top-0 z-30 backdrop-blur-xl border-b px-4 md:px-8 py-3.5"
+        style="
+          background-color: color-mix(in srgb, var(--bg-page) 85%, transparent);
+          border-color: var(--border-soft);
+        "
+      >
+        <div
+          class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-2xl apex-btn-primary flex items-center justify-center font-extrabold"
+            >
+              A+
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-lg tracking-tight"
+                  >apex-revisonUs</span
+                >
+                <span
+                  id="headerCountryBadge"
+                  class="text-xs font-bold px-2.5 py-0.5 rounded-full apex-soft"
+                ></span>
+              </div>
+              <p id="headerStudentMeta" class="text-xs apex-muted"></p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Quick Theme Swatch Switcher -->
+            <div
+              class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl apex-soft"
+            >
+              <button
+                onclick="applyThemeOnly('theme-hot-pink-orange')"
+                title="Girl: Hot Pink & Orange"
+                class="w-5 h-5 rounded-full bg-gradient-to-tr from-[#ff1493] to-[#ff6b00] border border-white/60"
+              ></button>
+              <button
+                onclick="applyThemeOnly('theme-baby-pink-teal')"
+                title="Girl: Baby Pink & Glitter Teal"
+                class="w-5 h-5 rounded-full bg-gradient-to-tr from-[#f48fb1] to-[#00d2c6] border border-white/60"
+              ></button>
+              <button
+                onclick="applyThemeOnly('theme-black-gold')"
+                title="Boy: Black & Gold"
+                class="w-5 h-5 rounded-full bg-gradient-to-tr from-[#111111] to-[#eab308] border border-amber-300/60"
+              ></button>
+              <button
+                onclick="applyThemeOnly('theme-navy-silver')"
+                title="Boy: Navy & Silver"
+                class="w-5 h-5 rounded-full bg-gradient-to-tr from-[#0a1428] to-[#cbd5e1] border border-slate-300/60"
+              ></button>
+            </div>
+
+            <!-- XP & Rank Pill -->
+            <div
+              class="px-3 py-1.5 rounded-2xl apex-soft text-xs font-extrabold flex items-center gap-1.5"
+            >
+              <i data-lucide="award" class="w-4 h-4"></i>
+              <span id="xpCounter">0 XP</span> •
+              <span id="rankLabel">Rookie</span>
+            </div>
+
+            <button
+              onclick="reopenOnboarding()"
+              class="px-3.5 py-2 rounded-2xl text-xs font-bold apex-soft hover:opacity-90 flex items-center gap-1.5"
+            >
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+              Country / Profile
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="max-w-7xl mx-auto mt-3 flex gap-2 overflow-x-auto pb-1">
+          <button
+            onclick="switchTab('curriculum')"
+            id="tab-curriculum"
+            class="nav-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="book-open" class="w-4 h-4"></i> Subjects, Chapters &
+            Revision Papers
+          </button>
+          <button
+            onclick="switchTab('rush')"
+            id="tab-rush"
+            class="nav-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="flame" class="w-4 h-4"></i> Rush Hour Crunch
+            (2h–10h)
+          </button>
+          <button
+            onclick="switchTab('marks')"
+            id="tab-marks"
+            class="nav-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="check-square" class="w-4 h-4"></i> Solve by Marks
+            Guide
+          </button>
+          <button
+            onclick="switchTab('study-maker')"
+            id="tab-study-maker"
+            class="nav-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="file-up" class="w-4 h-4"></i> PDF / PPT / Photo
+            Study Maker
+          </button>
+          <button
+            onclick="switchTab('badges')"
+            id="tab-badges"
+            class="nav-tab px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="trophy" class="w-4 h-4"></i> Badges & Rank
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENT AREA -->
+      <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 py-6 space-y-6">
+        <!-- TAB 1: CURRICULUM, CHAPTERS & REVISION PAPERS -->
+        <section id="section-curriculum" class="space-y-6 smooth-fade">
+          <!-- Stage Switcher + Subject Pills -->
+          <div class="apex-card rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2
+                  id="curriculumHeading"
+                  class="text-xl md:text-2xl font-extrabold"
+                >
+                  Curriculum & Revision Papers
+                </h2>
+                <p
+                  id="curriculumSubheading"
+                  class="text-xs md:text-sm apex-muted"
+                ></p>
+              </div>
+              <div class="flex gap-1.5 p-1 rounded-2xl apex-soft">
+                <button
+                  onclick="setActiveStage('elementary')"
+                  id="pillStage-elementary"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold transition"
+                >
+                  Elementary (K–5)
+                </button>
+                <button
+                  onclick="setActiveStage('middle')"
+                  id="pillStage-middle"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold transition"
+                >
+                  Middle (6–8)
+                </button>
+                <button
+                  onclick="setActiveStage('high')"
+                  id="pillStage-high"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold transition"
+                >
+                  High School (9–12)
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="subjectTabsBar"
+              class="flex gap-2 overflow-x-auto pb-1"
+            ></div>
+          </div>
+
+          <!-- Active Subject Banner + YouTube Link -->
+          <div
+            id="activeSubjectBanner"
+            class="apex-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4"
+          ></div>
+
+          <!-- Chapters Grid (10 Chapters per Subject) -->
+          <div
+            id="chaptersGrid"
+            class="grid grid-cols-1 md:grid-cols-2 gap-4"
+          ></div>
+        </section>
+
+        <!-- TAB 2: RUSH HOUR CRUNCH -->
+        <section id="section-rush" class="hidden space-y-6 smooth-fade">
+          <div class="apex-card rounded-3xl p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span
+                  class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full apex-soft"
+                  >Emergency Exam Protocol</span
+                >
+                <h2 class="text-2xl font-extrabold mt-2">
+                  Rush Hour Crunch Planner
+                </h2>
+                <p class="text-sm apex-muted">
+                  Got only 2, 3, 5, 7, or 10 hours before your exam? Generate an
+                  exact hourly game plan + night-before prep.
+                </p>
+              </div>
+
+              <!-- Sprint Timer -->
+              <div class="apex-soft rounded-2xl p-4 text-center min-w-[200px]">
+                <div class="text-[11px] font-bold uppercase apex-muted">
+                  45-Min Focus Sprint
+                </div>
+                <div id="sprintClock" class="text-3xl font-extrabold my-1">
+                  45:00
+                </div>
+                <div class="flex justify-center gap-2">
+                  <button
+                    onclick="toggleSprintTimer()"
+                    id="sprintToggleBtn"
+                    class="apex-btn-primary px-3 py-1.5 rounded-xl text-xs font-bold"
+                  >
+                    Start
+                  </button>
+                  <button
+                    onclick="resetSprintTimer()"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold apex-card"
+                  >
+                    Reset
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase apex-muted mb-2"
+                  >Hours Left Until Exam</label
+                >
+                <div class="grid grid-cols-5 gap-1.5">
+                  <button
+                    onclick="selectCrunchHours(2)"
+                    id="hrsBtn-2"
+                    class="hrs-btn py-2.5 rounded-xl text-xs font-extrabold border"
+                  >
+                    2h
+                  </button>
+                  <button
+                    onclick="selectCrunchHours(3)"
+                    id="hrsBtn-3"
+                    class="hrs-btn py-2.5 rounded-xl text-xs font-extrabold border"
+                  >
+                    3h
+                  </button>
+                  <button
+                    onclick="selectCrunchHours(5)"
+                    id="hrsBtn-5"
+                    class="hrs-btn py-2.5 rounded-xl text-xs font-extrabold border"
+                  >
+                    5h
+                  </button>
+                  <button
+                    onclick="selectCrunchHours(7)"
+                    id="hrsBtn-7"
+                    class="hrs-btn py-2.5 rounded-xl text-xs font-extrabold border"
+                  >
+                    7h
+                  </button>
+                  <button
+                    onclick="selectCrunchHours(10)"
+                    id="hrsBtn-10"
+                    class="hrs-btn py-2.5 rounded-xl text-xs font-extrabold border"
+                  >
+                    10h
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase apex-muted mb-2"
+                  >Target Subject</label
+                >
+                <select
+                  id="rushSubjectSelect"
+                  onchange="renderRushPlan()"
+                  class="w-full px-3.5 py-2.5 rounded-xl text-sm font-bold apex-soft outline-none"
+                ></select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase apex-muted mb-2"
+                  >Current Readiness</label
+                >
+                <select
+                  id="rushReadinessSelect"
+                  onchange="renderRushPlan()"
+                  class="w-full px-3.5 py-2.5 rounded-xl text-sm font-bold apex-soft outline-none"
+                >
+                  <option value="zero">Barely Started (Panic Mode)</option>
+                  <option value="half">Halfway Done (Need High Marks)</option>
+                  <option value="review">
+                    Mostly Ready (Sharpening Speed)
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div id="rushScheduleOutput" class="space-y-3 pt-2"></div>
+          </div>
+
+          <!-- Before Exam & Exam Hall Prep -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="apex-card rounded-3xl p-5 space-y-3">
+              <h3 class="text-lg font-extrabold flex items-center gap-2">
+                <i data-lucide="moon" class="w-5 h-5"></i> Night-Before Exam
+                Prep
+              </h3>
+              <ul class="space-y-2 text-sm apex-muted list-disc pl-5">
+                <li>
+                  Stop learning brand-new chapters 90 minutes before sleep;
+                  review formula/keyword sheets only.
+                </li>
+                <li>
+                  Pack ID, permitted calculators, pens, water bottle, and
+                  timetable the night before.
+                </li>
+                <li>
+                  Set two alarms and aim for 6.5–8 hours of sleep so memory
+                  consolidation locks in.
+                </li>
+              </ul>
+            </div>
+            <div class="apex-card rounded-3xl p-5 space-y-3">
+              <h3 class="text-lg font-extrabold flex items-center gap-2">
+                <i data-lucide="timer" class="w-5 h-5"></i> Exam Room Execution
+                Rules
+              </h3>
+              <ul class="space-y-2 text-sm apex-muted list-disc pl-5">
+                <li>
+                  Spend roughly 1 minute per mark; skip stuck high-mark
+                  questions and come back with a star (*).
+                </li>
+                <li>
+                  Underline command words (<em
+                    >state, calculate, explain, evaluate</em
+                  >) and units before writing.
+                </li>
+                <li>
+                  Keep the last 10 minutes strictly for checking arithmetic,
+                  signs, and unanswered sub-parts.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: SOLVE BY MARKS GUIDE -->
+        <section id="section-marks" class="hidden space-y-6 smooth-fade">
+          <div class="apex-card rounded-3xl p-6 space-y-4">
+            <h2 class="text-2xl font-extrabold">
+              How to Solve Questions by Marks
+            </h2>
+            <p class="text-sm apex-muted">
+              Every mark on an American / international exam equals a specific
+              rubric step. Match your effort and depth to the mark allocation.
+            </p>
+
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2"
+            >
+              <div class="apex-soft rounded-2xl p-4 space-y-2">
+                <div
+                  class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-full bg-white/80 text-slate-900 inline-block"
+                >
+                  1–2 Marks
+                </div>
+                <h3 class="font-extrabold text-base">Direct Fact / Formula</h3>
+                <p class="text-xs apex-muted leading-relaxed">
+                  Give 1–2 crisp points, exact definition, or single formula
+                  substitution with units. No long fluff.
+                </p>
+              </div>
+              <div class="apex-soft rounded-2xl p-4 space-y-2">
+                <div
+                  class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-full bg-white/80 text-slate-900 inline-block"
+                >
+                  3–4 Marks
+                </div>
+                <h3 class="font-extrabold text-base">
+                  Point + Explain / Steps
+                </h3>
+                <p class="text-xs apex-muted leading-relaxed">
+                  Write 3–4 linked points: identify the concept, show
+                  working/mechanism, and connect cause to effect.
+                </p>
+              </div>
+              <div class="apex-soft rounded-2xl p-4 space-y-2">
+                <div
+                  class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-full bg-white/80 text-slate-900 inline-block"
+                >
+                  5–6 Marks
+                </div>
+                <h3 class="font-extrabold text-base">Structured Analysis</h3>
+                <p class="text-xs apex-muted leading-relaxed">
+                  Use distinct paragraphs or bullet chains: claim,
+                  evidence/data, reasoning, and real-world implication.
+                </p>
+              </div>
+              <div class="apex-soft rounded-2xl p-4 space-y-2">
+                <div
+                  class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-full bg-white/80 text-slate-900 inline-block"
+                >
+                  8–12+ Marks
+                </div>
+                <h3 class="font-extrabold text-base">Evaluation / FRQ / DBQ</h3>
+                <p class="text-xs apex-muted leading-relaxed">
+                  Present two sides or multiple factors, weigh
+                  trade-offs/limitations, and end with a justified conclusion.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Marks Example Switcher -->
+            <div class="apex-soft rounded-2xl p-5 space-y-3 mt-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-extrabold text-sm"
+                  >Live Rubric Breakdown Example</span
+                >
+                <div class="flex gap-2">
+                  <button
+                    onclick="showMarkExample(2)"
+                    class="px-3 py-1 rounded-xl text-xs font-bold apex-card"
+                  >
+                    2-Mark Sample
+                  </button>
+                  <button
+                    onclick="showMarkExample(4)"
+                    class="px-3 py-1 rounded-xl text-xs font-bold apex-card"
+                  >
+                    4-Mark Sample
+                  </button>
+                  <button
+                    onclick="showMarkExample(6)"
+                    class="px-3 py-1 rounded-xl text-xs font-bold apex-card"
+                  >
+                    6-Mark Sample
+                  </button>
+                </div>
+              </div>
+              <div id="markExampleBox" class="text-sm space-y-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: PDF / PPT / PHOTO STUDY MAKER -->
+        <section id="section-study-maker" class="hidden space-y-6 smooth-fade">
+          <div class="apex-card rounded-3xl p-6 space-y-5">
+            <div>
+              <h2 class="text-2xl font-extrabold">
+                PDF, PowerPoint & Photo Study Guide Maker
+              </h2>
+              <p class="text-sm apex-muted">
+                Upload a <strong>.pdf</strong>, <strong>.pptx</strong>,
+                <strong>.txt</strong>, or <strong>photo (.png/.jpg)</strong>—or
+                paste notes—to extract <strong>Main Points</strong>,
+                <strong>What to Memorize</strong>, and
+                <strong>What to Focus On</strong>, then export a downloadable
+                PDF.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <label
+                class="apex-soft rounded-2xl p-6 border-2 border-dashed flex flex-col items-center justify-center text-center cursor-pointer hover:opacity-95 transition"
+              >
+                <i data-lucide="upload-cloud" class="w-8 h-8 mb-2"></i>
+                <span class="font-extrabold text-sm"
+                  >Click to Upload PDF, PPTX, TXT, or Image</span
+                >
+                <span id="uploadedFileName" class="text-xs apex-muted mt-1"
+                  >Supports .pdf, .pptx, .txt, .png, .jpg</span
+                >
+                <input
+                  id="studyFileInput"
+                  type="file"
+                  accept=".pdf,.pptx,.txt,.png,.jpg,.jpeg,.webp"
+                  onchange="handleStudyFileUpload(event)"
+                  class="hidden"
+                />
+              </label>
+
+              <div
+                class="apex-soft rounded-2xl p-4 flex flex-col justify-between gap-3"
+              >
+                <textarea
+                  id="studyRawText"
+                  rows="5"
+                  placeholder="Paste chapter text, slide bullets, or study notes here..."
+                  class="w-full rounded-xl p-3 text-sm bg-transparent border outline-none"
+                  style="border-color: var(--border-soft)"
+                ></textarea>
+                <div class="flex flex-wrap gap-2 justify-end">
+                  <button
+                    onclick="loadSampleStudyNotes()"
+                    class="px-3.5 py-2 rounded-xl text-xs font-bold apex-card"
+                  >
+                    Load Sample Notes
+                  </button>
+                  <button
+                    onclick="generateStudySummary()"
+                    class="apex-btn-primary px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5"
+                  >
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> Build Study
+                    Guide
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="studyGuideResult" class="hidden space-y-4 pt-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-extrabold">Generated Revision Sheet</h3>
+                <button
+                  onclick="downloadStudyGuidePDF()"
+                  class="apex-btn-primary px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5"
+                >
+                  <i data-lucide="download" class="w-4 h-4"></i> Download Study
+                  Guide PDF
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="apex-soft rounded-2xl p-4">
+                  <h4 class="font-extrabold text-sm mb-2">1. Main Points</h4>
+                  <ul
+                    id="outMainPoints"
+                    class="text-xs space-y-1.5 list-disc pl-4"
+                  ></ul>
+                </div>
+                <div class="apex-soft rounded-2xl p-4">
+                  <h4 class="font-extrabold text-sm mb-2">
+                    2. What to Memorize
+                  </h4>
+                  <ul
+                    id="outMemorize"
+                    class="text-xs space-y-1.5 list-disc pl-4"
+                  ></ul>
+                </div>
+                <div class="apex-soft rounded-2xl p-4">
+                  <h4 class="font-extrabold text-sm mb-2">
+                    3. What to Focus On & Study
+                  </h4>
+                  <ul
+                    id="outFocus"
+                    class="text-xs space-y-1.5 list-disc pl-4"
+                  ></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: BADGES & RANK -->
+        <section id="section-badges" class="hidden space-y-6 smooth-fade">
+          <div class="apex-card rounded-3xl p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-2xl font-extrabold">
+                  Achievement Badges & Scholar Rank
+                </h2>
+                <p class="text-sm apex-muted">
+                  Earn XP and unlock badges by opening chapters, reviewing
+                  revision papers, running crunch plans, and generating study
+                  guides.
+                </p>
+              </div>
+              <div
+                id="rankProgressCard"
+                class="apex-soft rounded-2xl px-4 py-3 text-right"
+              >
+                <div class="text-xs font-bold apex-muted">Current Rank</div>
+                <div id="badgesRankTitle" class="text-lg font-extrabold">
+                  Rookie
+                </div>
+              </div>
+            </div>
+            <div
+              id="badgesGrid"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2"
+            ></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- CHAPTER & REVISION PAPER MODAL -->
+    <div
+      id="chapterModal"
+      class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="w-full max-w-3xl max-h-[90vh] overflow-y-auto apex-card rounded-3xl p-6 space-y-5 smooth-fade"
+      >
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span
+              id="modalChapterMeta"
+              class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-full apex-soft"
+            ></span>
+            <h3
+              id="modalChapterTitle"
+              class="text-xl md:text-2xl font-extrabold mt-2"
+            ></h3>
+          </div>
+          <button
+            onclick="closeChapterModal()"
+            class="p-2 rounded-xl apex-soft font-bold text-sm"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div
+          class="flex gap-2 border-b pb-3"
+          style="border-color: var(--border-soft)"
+        >
+          <button
+            onclick="switchModalTab('notes')"
+            id="modalTab-notes"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold apex-btn-primary"
+          >
+            Chapter Notes & Key Points
+          </button>
+          <button
+            onclick="switchModalTab('paper')"
+            id="modalTab-paper"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold apex-soft"
+          >
+            Revision Paper & Mark Scheme
+          </button>
+        </div>
+
+        <div id="modalNotesView" class="space-y-4"></div>
+        <div id="modalPaperView" class="hidden space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- FLOATING BOTTOM-RIGHT AI BOT -->
+    <div class="fixed bottom-5 right-5 z-40">
+      <div
+        id="aiChatWindow"
+        class="hidden mb-3 w-[330px] sm:w-[370px] apex-card rounded-3xl overflow-hidden shadow-2xl smooth-fade"
+      >
+        <div class="p-4 apex-btn-primary flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+            <div>
+              <div class="font-extrabold text-sm">Apex AI Tutor</div>
+              <div class="text-[11px] opacity-90">
+                Ask any subject, mark rubric, or crunch tip
+              </div>
+            </div>
+          </div>
+          <button
+            onclick="toggleAiChat()"
+            class="text-xs font-extrabold px-2 py-1 rounded-lg bg-black/15"
+          >
+            ✕
+          </button>
+        </div>
+        <div
+          id="aiMessages"
+          class="p-3.5 h-64 overflow-y-auto space-y-2.5 text-xs"
+        >
+          <div class="apex-soft rounded-2xl p-3">
+            Hey! Ask me how to solve a question for full marks, explain a
+            chapter, or build a quick study drill for your country's curriculum.
+          </div>
+        </div>
+        <form
+          onsubmit="sendAiMessage(event)"
+          class="p-3 border-t flex gap-2"
+          style="border-color: var(--border-soft)"
+        >
+          <input
+            id="aiInput"
+            type="text"
+            placeholder="Ask Apex AI..."
+            class="flex-1 px-3 py-2 rounded-xl text-xs apex-soft outline-none"
+            required
+          />
+          <button
+            type="submit"
+            class="apex-btn-primary px-3.5 py-2 rounded-xl text-xs font-extrabold"
+          >
+            Send
+          </button>
+        </form>
+      </div>
+
+      <button
+        onclick="toggleAiChat()"
+        class="ml-auto apex-btn-primary px-4 py-3.5 rounded-full font-extrabold text-xs shadow-xl flex items-center gap-2"
+      >
+        <i data-lucide="bot" class="w-4 h-4"></i> Ask Apex AI
+      </button>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div
+      id="toastBox"
+      class="hidden fixed top-5 right-5 z-50 apex-card rounded-2xl px-4 py-3 text-xs font-extrabold shadow-xl smooth-fade"
+    ></div>
+
+    <script>
+      const COUNTRIES = [
+        {
+          code: 'QA',
+          name: 'Qatar',
+          ministry: 'MOEHE Qatar + US Common Core / NGSS / C3 / AP',
+          extraSubjects: [
+            'Arabic Language (MOEHE)',
+            'Islamic Studies (MOEHE)',
+            'Qatar History & National Identity',
+          ],
+        },
+        {
+          code: 'US',
+          name: 'United States (USA)',
+          ministry: 'US Common Core, NGSS, C3 Framework & AP',
+          extraSubjects: ['AP Seminar & Research', 'Civics & Government'],
+        },
+        {
+          code: 'AE',
+          name: 'UAE',
+          ministry: 'MOE UAE + US Standards',
+          extraSubjects: [
+            'Arabic Language',
+            'Islamic Education',
+            'UAE Social Studies & Moral Ed',
+          ],
+        },
+        {
+          code: 'SA',
+          name: 'Saudi Arabia',
+          ministry: 'MOE KSA + US Standards',
+          extraSubjects: [
+            'Arabic Language',
+            'Islamic Studies',
+            'Saudi History & Citizenship',
+          ],
+        },
+        {
+          code: 'KW',
+          name: 'Kuwait',
+          ministry: 'MOE Kuwait + US Standards',
+          extraSubjects: [
+            'Arabic Language',
+            'Islamic Studies',
+            'Kuwait Social & National Studies',
+          ],
+        },
+        {
+          code: 'BH',
+          name: 'Bahrain',
+          ministry: 'MOE Bahrain + US Standards',
+          extraSubjects: [
+            'Arabic Language',
+            'Islamic Studies',
+            'Bahrain Citizenship & History',
+          ],
+        },
+        {
+          code: 'OM',
+          name: 'Oman',
+          ministry: 'MOE Oman + US Standards',
+          extraSubjects: [
+            'Arabic Language',
+            'Islamic Studies',
+            'Oman This Is My Country',
+          ],
+        },
+        {
+          code: 'JO',
+          name: 'Jordan',
+          ministry: 'MOE Jordan + US Standards',
+          extraSubjects: [
+            'Arabic Language',
+            'Islamic Education',
+            'National & Civic Education',
+          ],
+        },
+        {
+          code: 'LB',
+          name: 'Lebanon',
+          ministry: 'MEHE Lebanon + US Standards',
+          extraSubjects: [
+            'Arabic Language',
+            'Civics & National Education',
+            'World & Levant History',
+          ],
+        },
+        {
+          code: 'EG',
+          name: 'Egypt',
+          ministry: 'MOE Egypt + US Standards',
+          extraSubjects: [
+            'Arabic Language',
+            'Religion / Values',
+            'Egyptian History & Civics',
+          ],
+        },
+        {
+          code: 'CN',
+          name: 'China',
+          ministry: 'US Standards + Chinese Track',
+          extraSubjects: [
+            'Chinese Language & Literature',
+            'Chinese History & Culture',
+          ],
+        },
+        {
+          code: 'IN',
+          name: 'India',
+          ministry: 'US Standards + Indian Context',
+          extraSubjects: [
+            'Hindi / Regional Language',
+            'Indian Civics & Geography',
+          ],
+        },
+        {
+          code: 'PK',
+          name: 'Pakistan',
+          ministry: 'US Standards + Pakistan Track',
+          extraSubjects: ['Urdu Language', 'Pakistan Studies & Islamiat'],
+        },
+        {
+          code: 'PH',
+          name: 'Philippines',
+          ministry: 'US Standards + DepEd Context',
+          extraSubjects: [
+            'Filipino Language',
+            'Araling Panlipunan (PH History)',
+          ],
+        },
+        {
+          code: 'MY',
+          name: 'Malaysia',
+          ministry: 'US Standards + Malaysia Track',
+          extraSubjects: ['Bahasa Melayu', 'Sejarah Malaysia'],
+        },
+        {
+          code: 'SG',
+          name: 'Singapore',
+          ministry: 'US Standards + Global Track',
+          extraSubjects: [
+            'Mother Tongue Language',
+            'Character & Citizenship Ed',
+          ],
+        },
+        {
+          code: 'KR',
+          name: 'South Korea',
+          ministry: 'US Standards + Korean Track',
+          extraSubjects: ['Korean Language', 'Korean History & Society'],
+        },
+        {
+          code: 'JP',
+          name: 'Japan',
+          ministry: 'US Standards + Japanese Track',
+          extraSubjects: ['Japanese Language', 'Japanese History & Civics'],
+        },
+      ];
+
+      const BASE_US_SUBJECTS = [
+        'Mathematics',
+        'English Language Arts',
+        'Biology & Life Science',
+        'Chemistry & Physical Science',
+        'Physics',
+        'US & World History',
+        'Economics & Business',
+        'Computer Science & Coding',
+        'Geography & Environmental Science',
+      ];
+
+      const YOUTUBE_MAP = {
+        Mathematics:
+          'https://www.youtube.com/results?search_query=Khan+Academy+Algebra+Geometry+Calculus',
+        'English Language Arts':
+          'https://www.youtube.com/results?search_query=Khan+Academy+Grammar+Rhetoric+Reading',
+        'Biology & Life Science':
+          'https://www.youtube.com/results?search_query=Amoeba+Sisters+Biology',
+        'Chemistry & Physical Science':
+          'https://www.youtube.com/results?search_query=The+Organic+Chemistry+Tutor+Chemistry',
+        Physics:
+          'https://www.youtube.com/results?search_query=The+Organic+Chemistry+Tutor+Physics',
+        'US & World History':
+          'https://www.youtube.com/results?search_query=CrashCourse+World+History+US+History',
+        'Economics & Business':
+          'https://www.youtube.com/results?search_query=ACDC+Econ+Macro+Micro+Economics',
+        'Computer Science & Coding':
+          'https://www.youtube.com/results?search_query=CS50+Computer+Science+Basics',
+        'Geography & Environmental Science':
+          'https://www.youtube.com/results?search_query=CrashCourse+Geography+Environmental+Science',
+      };
+
+      const BADGES_CATALOG = [
+        {
+          id: 'first_launch',
+          name: 'Curriculum Explorer',
+          desc: 'Configured country, theme, age, and stage.',
+          xp: 50,
+        },
+        {
+          id: 'chapter_reader',
+          name: 'Chapter Grinder',
+          desc: 'Opened a chapter & reviewed core concepts.',
+          xp: 75,
+        },
+        {
+          id: 'paper_solver',
+          name: 'Mark Scheme Hunter',
+          desc: 'Checked mark-scheme answers on a revision paper.',
+          xp: 100,
+        },
+        {
+          id: 'rush_planner',
+          name: 'Rush Hour Survivor',
+          desc: 'Generated a 2h–10h emergency study schedule.',
+          xp: 100,
+        },
+        {
+          id: 'study_builder',
+          name: 'Study Sheet Architect',
+          desc: 'Built a revision summary from notes/files.',
+          xp: 120,
+        },
+        {
+          id: 'pdf_exporter',
+          name: 'PDF Revision Pro',
+          desc: 'Exported a downloadable revision PDF.',
+          xp: 120,
+        },
+        {
+          id: 'ai_asker',
+          name: 'AI Tutor Strategist',
+          desc: 'Asked Apex AI for exam or concept help.',
+          xp: 75,
+        },
+        {
+          id: 'theme_stylist',
+          name: 'Custom Vibe Master',
+          desc: 'Switched or customized girl/boy color themes.',
+          xp: 50,
+        },
+      ];
+
+      let state = {
+        countryCode: 'QA',
+        gender: 'girl',
+        theme: 'theme-hot-pink-orange',
+        age: 15,
+        stage: 'high',
+        activeStage: 'high',
+        selectedSubjects: [],
+        activeSubject: '',
+        rushHours: 5,
+        xp: 0,
+        unlockedBadges: [],
+        sprintSeconds: 45 * 60,
+        sprintRunning: false,
+        lastStudySummary: null,
+      };
+
+      let sprintInterval = null;
+
+      function getCountryObj() {
+        return (
+          COUNTRIES.find((c) => c.code === state.countryCode) || COUNTRIES[0]
+        );
+      }
+
+      function getSubjectsForCountry(code) {
+        const c = COUNTRIES.find((item) => item.code === code) || COUNTRIES[0];
+        return [...BASE_US_SUBJECTS, ...c.extraSubjects];
+      }
+
+      function getChaptersForSubject(subject, stage, countryName) {
+        const stagePrefix =
+          stage === 'elementary'
+            ? 'Foundations'
+            : stage === 'middle'
+            ? 'Core Concepts'
+            : 'Advanced & Exam Mastery';
+        return Array.from({ length: 10 }, (_, idx) => {
+          const num = idx + 1;
+          const title = `${subject} — Unit ${num}: ${stagePrefix} #${num}`;
+          const keyPoints = [
+            `Core definitions, rules, and vocabulary for ${subject} (${countryName} American track) in Chapter ${num}.`,
+            `Step-by-step problem solving method: identify given variables/evidence, apply rule ${num}, and state units.`,
+            `Common exam trap in Chapter ${num}: avoid skipping intermediate reasoning steps when marks require explanation.`,
+          ];
+          const questions = [
+            {
+              marks: 2,
+              q: `[2 Marks] State two key principles or definitions covered in "${title}".`,
+              ms: `1 mark for each accurate, syllabus-aligned point with clear terminology and units where applicable.`,
+            },
+            {
+              marks: 4,
+              q: `[4 Marks] Explain how a concept from "${title}" applies to a real-world situation in ${countryName}.`,
+              ms: `1 mark: identify concept. 2 marks: explain mechanism/process clearly. 1 mark: link to real-world context/outcome.`,
+            },
+            {
+              marks: 6,
+              q: `[6 Marks] Analyze a multi-step problem or scenario from "${title}" and evaluate one limitation or trade-off.`,
+              ms: `Up to 4 marks for accurate structured steps/analysis; 2 marks for a justified limitation, counter-argument, or conclusion.`,
+            },
+          ];
+          return { num, title, keyPoints, questions };
+        });
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(
+          () => box.classList.add('hidden'),
+          2800
+        );
+      }
+
+      function awardXP(amount, badgeId = null) {
+        state.xp += amount;
+        if (badgeId && !state.unlockedBadges.includes(badgeId)) {
+          state.unlockedBadges.push(badgeId);
+          const b = BADGES_CATALOG.find((x) => x.id === badgeId);
+          if (b) showToast(`Badge Unlocked: ${b.name} (+${amount} XP)`);
+        }
+        updateXPDisplay();
+      }
+
+      function updateXPDisplay() {
+        const rank =
+          state.xp >= 500
+            ? 'Apex Grandmaster'
+            : state.xp >= 300
+            ? 'Honor Scholar'
+            : state.xp >= 120
+            ? 'Exam Grinder'
+            : 'Rookie';
+        document.getElementById('xpCounter').textContent = `${state.xp} XP`;
+        document.getElementById('rankLabel').textContent = rank;
+        const rankTitle = document.getElementById('badgesRankTitle');
+        if (rankTitle) rankTitle.textContent = `${rank} (${state.xp} XP)`;
+      }
+
+      function renderCountries() {
+        const grid = document.getElementById('countryGrid');
+        grid.innerHTML = COUNTRIES.map((c) => {
+          const totalSubs = getSubjectsForCountry(c.code).length;
+          const active = c.code === state.countryCode;
+          return `
+          <button type="button" onclick="selectCountry('${
+            c.code
+          }')" class="p-3.5 rounded-2xl border text-left transition ${
+            active
+              ? 'apex-btn-primary border-transparent shadow-md'
+              : 'apex-soft'
+          }">
+            <div class="flex items-center justify-between text-xs font-extrabold opacity-85">
+              <span>${c.code}</span>
+              <span>${totalSubs} Subjects</span>
+            </div>
+            <div class="font-extrabold text-sm mt-1">${c.name}</div>
+          </button>
+        `;
+        }).join('');
+      }
+
+      function selectCountry(code) {
+        state.countryCode = code;
+        state.selectedSubjects = getSubjectsForCountry(code);
+        renderCountries();
+      }
+
+      function goToStep(stepNum) {
+        ['step1Panel', 'step2Panel', 'step3Panel'].forEach((id, i) => {
+          document
+            .getElementById(id)
+            .classList.toggle('hidden', i !== stepNum - 1);
+        });
+        document.getElementById(
+          'stepIndicator'
+        ).textContent = `Step ${stepNum} of 3`;
+        document.getElementById('onboardingProgress').style.width = `${
+          (stepNum / 3) * 100
+        }%`;
+
+        if (stepNum === 3) {
+          const c = getCountryObj();
+          document.getElementById('step3CountryName').textContent = c.name;
+          if (!state.selectedSubjects.length) {
+            state.selectedSubjects = getSubjectsForCountry(c.code);
+          }
+          renderOnboardingSubjects();
+          selectStage(state.stage);
+        }
+        lucide.createIcons();
+      }
+
+      function applyThemeOnly(themeClass) {
+        document.body.classList.remove(
+          'theme-hot-pink-orange',
+          'theme-baby-pink-teal',
+          'theme-black-gold',
+          'theme-navy-silver'
+        );
+        document.body.classList.add(themeClass);
+        state.theme = themeClass;
+        [
+          'theme-hot-pink-orange',
+          'theme-baby-pink-teal',
+          'theme-black-gold',
+          'theme-navy-silver',
+        ].forEach((t) => {
+          const btn = document.getElementById(`themeBtn-${t}`);
+          if (btn)
+            btn.style.borderColor =
+              t === themeClass ? 'var(--accent)' : 'transparent';
+        });
+        awardXP(25, 'theme_stylist');
+      }
+
+      function selectTheme(gender, themeClass) {
+        state.gender = gender;
+        applyThemeOnly(themeClass);
+      }
+
+      function updateAgeLabel(val) {
+        state.age = Number(val);
+        document.getElementById('ageDisplay').textContent = `${val} yrs`;
+        if (val <= 10) selectStage('elementary');
+        else if (val <= 13) selectStage('middle');
+        else selectStage('high');
+      }
+
+      function selectStage(stage) {
+        state.stage = stage;
+        state.activeStage = stage;
+        document.querySelectorAll('.stage-btn').forEach((btn) => {
+          const isSel = btn.id === `stageBtn-${stage}`;
+          btn.classList.toggle('apex-btn-primary', isSel);
+        });
+      }
+
+      function renderOnboardingSubjects() {
+        const allSubs = getSubjectsForCountry(state.countryCode);
+        const wrap = document.getElementById('onboardingSubjectsList');
+        wrap.innerHTML = allSubs
+          .map((sub) => {
+            const checked = state.selectedSubjects.includes(sub);
+            return `
+          <button type="button" onclick="toggleSubjectSelection('${sub.replace(
+            /'/g,
+            "\\'"
+          )}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+              checked ? 'apex-btn-primary border-transparent' : 'apex-card'
+            }">
+            ${checked ? '✓ ' : '+ '}${sub}
+          </button>
+        `;
+          })
+          .join('');
+        document.getElementById('selectedSubjectCount').textContent =
+          state.selectedSubjects.length;
+      }
+
+      function toggleSubjectSelection(sub) {
+        if (state.selectedSubjects.includes(sub)) {
+          if (state.selectedSubjects.length > 1) {
+            state.selectedSubjects = state.selectedSubjects.filter(
+              (s) => s !== sub
+            );
+          }
+        } else {
+          state.selectedSubjects.push(sub);
+        }
+        renderOnboardingSubjects();
+      }
+
+      function toggleAllSubjects(selectAll) {
+        state.selectedSubjects = selectAll
+          ? getSubjectsForCountry(state.countryCode)
+          : [getSubjectsForCountry(state.countryCode)[0]];
+        renderOnboardingSubjects();
+      }
+
+      function launchDashboard() {
+        if (!state.selectedSubjects.length) {
+          state.selectedSubjects = getSubjectsForCountry(state.countryCode);
+        }
+        state.activeSubject = state.selectedSubjects[0];
+        document.getElementById('onboardingScreen').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+
+        const c = getCountryObj();
+        const stageText =
+          state.stage === 'elementary'
+            ? 'Elementary (K–5)'
+            : state.stage === 'middle'
+            ? 'Middle School (6–8)'
+            : 'High School (9–12)';
+        document.getElementById(
+          'headerCountryBadge'
+        ).textContent = `${c.name} (${c.code}) • ${state.selectedSubjects.length} Subjects`;
+        document.getElementById('headerStudentMeta').textContent = `${
+          state.gender === 'girl' ? 'Girl' : 'Boy'
+        } • Age ${state.age} • ${stageText}`;
+
+        awardXP(50, 'first_launch');
+        renderCurriculum();
+        populateRushSubjectSelect();
+        renderRushPlan();
+        selectCrunchHours(state.rushHours);
+        showMarkExample(4);
+        renderBadges();
+        lucide.createIcons();
+      }
+
+      function reopenOnboarding() {
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('onboardingScreen').classList.remove('hidden');
+        goToStep(1);
+      }
+
+      function switchTab(tabName) {
+        ['curriculum', 'rush', 'marks', 'study-maker', 'badges'].forEach(
+          (t) => {
+            document
+              .getElementById(`section-${t}`)
+              .classList.toggle('hidden', t !== tabName);
+            const tabBtn = document.getElementById(`tab-${t}`);
+            tabBtn.classList.toggle('apex-btn-primary', t === tabName);
+            tabBtn.classList.toggle('apex-soft', t !== tabName);
+          }
+        );
+        if (tabName === 'badges') renderBadges();
+        lucide.createIcons();
+      }
+
+      function setActiveStage(stage) {
+        state.activeStage = stage;
+        renderCurriculum();
+      }
+
+      function renderCurriculum() {
+        const c = getCountryObj();
+        ['elementary', 'middle', 'high'].forEach((st) => {
+          const pill = document.getElementById(`pillStage-${st}`);
+          pill.classList.toggle('apex-btn-primary', state.activeStage === st);
+        });
+
+        document.getElementById('curriculumHeading').textContent = `${
+          c.name
+        } — ${state.activeSubject || state.selectedSubjects[0]}`;
+        document.getElementById(
+          'curriculumSubheading'
+        ).textContent = `${c.ministry} • 10 Chapters + Revision Papers & Mark Schemes`;
+
+        const bar = document.getElementById('subjectTabsBar');
+        bar.innerHTML = state.selectedSubjects
+          .map((sub) => {
+            const active = sub === state.activeSubject;
+            return `<button onclick="selectActiveSubject('${sub.replace(
+              /'/g,
+              "\\'"
+            )}')" class="px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+              active ? 'apex-btn-primary' : 'apex-soft'
+            }">${sub}</button>`;
+          })
+          .join('');
+
+        const ytUrl =
+          YOUTUBE_MAP[state.activeSubject] ||
+          `https://www.youtube.com/results?search_query=${encodeURIComponent(
+            state.activeSubject + ' ' + state.activeStage + ' school lesson'
+          )}`;
+        document.getElementById('activeSubjectBanner').innerHTML = `
+        <div>
+          <div class="text-xs font-extrabold uppercase apex-muted">Active Subject • ${c.name}</div>
+          <div class="text-lg font-extrabold mt-0.5">${state.activeSubject} (10 Full Chapters)</div>
+        </div>
+        <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="apex-btn-primary px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-2">
+          <i data-lucide="youtube" class="w-4 h-4"></i> Watch Subject Video Lessons
+        </a>
+      `;
+
+        const chapters = getChaptersForSubject(
+          state.activeSubject,
+          state.activeStage,
+          c.name
+        );
+        document.getElementById('chaptersGrid').innerHTML = chapters
+          .map(
+            (ch) => `
+        <div class="apex-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between text-xs font-extrabold apex-muted mb-1">
+              <span>CHAPTER ${ch.num} OF 10</span>
+              <span>3 Revision Questions</span>
+            </div>
+            <h3 class="font-extrabold text-base leading-snug">${ch.title}</h3>
+            <p class="text-xs apex-muted mt-2 line-clamp-2">${
+              ch.keyPoints[0]
+            }</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openChapterModal(${
+              ch.num - 1
+            }, 'notes')" class="px-3.5 py-2 rounded-xl text-xs font-bold apex-soft flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Chapter Notes
+            </button>
+            <button onclick="openChapterModal(${
+              ch.num - 1
+            }, 'paper')" class="apex-btn-primary px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+              <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> Revision Paper & Marks
+            </button>
+          </div>
+        </div>
+      `
+          )
+          .join('');
+
+        lucide.createIcons();
+      }
+
+      function selectActiveSubject(sub) {
+        state.activeSubject = sub;
+        renderCurriculum();
+      }
+
+      function openChapterModal(index, mode) {
+        const c = getCountryObj();
+        const ch = getChaptersForSubject(
+          state.activeSubject,
+          state.activeStage,
+          c.name
+        )[index];
+        document.getElementById(
+          'modalChapterMeta'
+        ).textContent = `${c.name} • ${state.activeSubject} • Chapter ${ch.num}/10`;
+        document.getElementById('modalChapterTitle').textContent = ch.title;
+
+        document.getElementById('modalNotesView').innerHTML = `
+        <div class="apex-soft rounded-2xl p-4 space-y-2">
+          <div class="font-extrabold text-sm">Key Takeaways & Exam Points</div>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            ${ch.keyPoints.map((pt) => `<li>${pt}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+        document.getElementById('modalPaperView').innerHTML = ch.questions
+          .map(
+            (item, qIdx) => `
+        <div class="apex-soft rounded-2xl p-4 space-y-2.5">
+          <div class="font-extrabold text-sm">${item.q}</div>
+          <button type="button" onclick="revealMarkScheme(${qIdx})" class="px-3 py-1.5 rounded-xl text-xs font-bold apex-card">Show Official Mark Scheme</button>
+          <div id="ms-${qIdx}" class="hidden text-xs p-3 rounded-xl apex-card leading-relaxed">
+            <strong>Mark Scheme:</strong> ${item.ms}
+          </div>
+        </div>
+      `
+          )
+          .join('');
+
+        document.getElementById('chapterModal').classList.remove('hidden');
+        switchModalTab(mode);
+        awardXP(75, 'chapter_reader');
+      }
+
+      function switchModalTab(mode) {
+        const isNotes = mode === 'notes';
+        document
+          .getElementById('modalNotesView')
+          .classList.toggle('hidden', !isNotes);
+        document
+          .getElementById('modalPaperView')
+          .classList.toggle('hidden', isNotes);
+        document.getElementById(
+          'modalTab-notes'
+        ).className = `px-4 py-2 rounded-xl text-xs font-extrabold ${
+          isNotes ? 'apex-btn-primary' : 'apex-soft'
+        }`;
+        document.getElementById(
+          'modalTab-paper'
+        ).className = `px-4 py-2 rounded-xl text-xs font-extrabold ${
+          !isNotes ? 'apex-btn-primary' : 'apex-soft'
+        }`;
+      }
+
+      function revealMarkScheme(qIdx) {
+        document.getElementById(`ms-${qIdx}`).classList.remove('hidden');
+        awardXP(50, 'paper_solver');
+      }
+
+      function closeChapterModal() {
+        document.getElementById('chapterModal').classList.add('hidden');
+      }
+
+      // RUSH HOUR CRUNCH
+      function populateRushSubjectSelect() {
+        const sel = document.getElementById('rushSubjectSelect');
+        sel.innerHTML = state.selectedSubjects
+          .map((s) => `<option value="${s}">${s}</option>`)
+          .join('');
+      }
+
+      function selectCrunchHours(hrs) {
+        state.rushHours = hrs;
+        document.querySelectorAll('.hrs-btn').forEach((b) => {
+          b.classList.toggle('apex-btn-primary', b.id === `hrsBtn-${hrs}`);
+        });
+        renderRushPlan();
+        awardXP(50, 'rush_planner');
+      }
+
+      function renderRushPlan() {
+        const hrs = state.rushHours;
+        const sub =
+          document.getElementById('rushSubjectSelect').value ||
+          state.activeSubject;
+        const readiness = document.getElementById('rushReadinessSelect').value;
+        const blocks = [
+          {
+            span: `Hour 1`,
+            task: `Triage syllabus & target top 3 high-weight chapters in ${sub}. Write key formulas/terms on 1 sheet.`,
+          },
+          {
+            span: `Hour 2`,
+            task: `Active recall sprint (45m study + 15m break). Explain core concepts out loud without looking at notes.`,
+          },
+          {
+            span: hrs >= 3 ? `Hour 3` : `Final 20m`,
+            task: `Solve timed 2m, 4m, and 6m revision paper questions and grade against mark schemes.`,
+          },
+          ...(hrs >= 5
+            ? [
+                {
+                  span: `Hours 4–5`,
+                  task: `Drill weak subtopics (${
+                    readiness === 'zero'
+                      ? 'foundational rules first'
+                      : 'past-paper traps & edge cases'
+                  }) + 10-min error audit.`,
+                },
+              ]
+            : []),
+          ...(hrs >= 7
+            ? [
+                {
+                  span: `Hours 6–7`,
+                  task: `Full timed mini-paper + rapid flash-review of definitions, units, and command words.`,
+                },
+              ]
+            : []),
+          ...(hrs >= 10
+            ? [
+                {
+                  span: `Hours 8–10`,
+                  task: `Second full mock pass, clean summary sheet condensation, and calm wind-down prep.`,
+                },
+              ]
+            : []),
+        ];
+
+        document.getElementById('rushScheduleOutput').innerHTML = blocks
+          .map(
+            (b) => `
+        <div class="apex-soft rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="text-xs font-extrabold px-3 py-1 rounded-full apex-card self-start">${b.span}</span>
+          <p class="text-xs sm:text-sm font-medium flex-1">${b.task}</p>
+        </div>
+      `
+          )
+          .join('');
+      }
+
+      function toggleSprintTimer() {
+        const btn = document.getElementById('sprintToggleBtn');
+        if (state.sprintRunning) {
+          clearInterval(sprintInterval);
+          state.sprintRunning = false;
+          btn.textContent = 'Resume';
+        } else {
+          state.sprintRunning = true;
+          btn.textContent = 'Pause';
+          sprintInterval = setInterval(() => {
+            if (state.sprintSeconds > 0) {
+              state.sprintSeconds--;
+              const m = String(Math.floor(state.sprintSeconds / 60)).padStart(
+                2,
+                '0'
+              );
+              const s = String(state.sprintSeconds % 60).padStart(2, '0');
+              document.getElementById('sprintClock').textContent = `${m}:${s}`;
+            } else {
+              clearInterval(sprintInterval);
+              state.sprintRunning = false;
+              btn.textContent = 'Start';
+              showToast('45-Minute Sprint Complete! Take a 10–15 min break.');
+            }
+          }, 1000);
+        }
+      }
+
+      function resetSprintTimer() {
+        clearInterval(sprintInterval);
+        state.sprintRunning = false;
+        state.sprintSeconds = 45 * 60;
+        document.getElementById('sprintClock').textContent = '45:00';
+        document.getElementById('sprintToggleBtn').textContent = 'Start';
+      }
+
+      // MARKS EXAMPLES
+      function showMarkExample(marks) {
+        const examples = {
+          2: {
+            q: '[2 Marks] Define photosynthesis and state its primary energy transformation.',
+            good: 'Photosynthesis is the process by which green plants convert light energy into chemical energy stored in glucose using carbon dioxide and water.',
+            tip: '2 clear marks: (1) accurate definition/inputs/outputs, (2) light energy → chemical energy.',
+          },
+          4: {
+            q: '[4 Marks] Explain why increasing temperature above an enzyme’s optimum reduces reaction rate.',
+            good: 'High temperature breaks weak bonds holding the enzyme’s active site in shape. The active site denatures/changes shape so the substrate no longer fits, decreasing enzyme-substrate complexes and reaction rate.',
+            tip: '4 marks: active site bond disruption + denaturation/shape change + reduced substrate binding + rate drop.',
+          },
+          6: {
+            q: '[6 Marks] Evaluate relying heavily on a single export commodity for a national economy.',
+            good: 'High export concentration can boost short-term revenue when global prices boom, yet leaves the economy vulnerable to price shocks, demand drops, and exchange-rate swings. Diversifying into services, tech, or manufacturing adds resilience, though transition requires upfront capital.',
+            tip: '6 marks: both benefits and risks + concrete economic mechanism + balanced conclusion.',
+          },
+        };
+        const ex = examples[marks];
+        document.getElementById('markExampleBox').innerHTML = `
+        <div class="font-extrabold">${ex.q}</div>
+        <div class="p-3 rounded-xl apex-card text-xs"><strong>Full-Mark Answer:</strong> ${ex.good}</div>
+        <div class="text-xs apex-muted"><strong>Why It Scores Full Marks:</strong> ${ex.tip}</div>
+      `;
+      }
+
+      // STUDY GUIDE MAKER (PDF, PPTX, TXT, IMAGE)
+      async function handleStudyFileUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        document.getElementById(
+          'uploadedFileName'
+        ).textContent = `Uploaded: ${file.name}`;
+        const ext = file.name.split('.').pop().toLowerCase();
+
+        if (ext === 'txt') {
+          document.getElementById('studyRawText').value = await file.text();
+        } else if (ext === 'pdf' && window.pdfjsLib) {
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+          let text = '';
+          for (let i = 1; i <= Math.min(pdf.numPages, 15); i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            text += content.items.map((it) => it.str).join(' ') + '\n';
+          }
+          document.getElementById('studyRawText').value =
+            text.trim() ||
+            `Extracted PDF (${file.name}) with ${pdf.numPages} pages.`;
+        } else if (ext === 'pptx' && window.JSZip) {
+          const zip = await JSZip.loadAsync(await file.arrayBuffer());
+          const slideFiles = Object.keys(zip.files)
+            .filter(
+              (n) => n.startsWith('ppt/slides/slide') && n.endsWith('.xml')
+            )
+            .sort();
+          let slidesText = [];
+          for (const sf of slideFiles) {
+            const xml = await zip.files[sf].async('string');
+            const matches = [...xml.matchAll(/<a:t[^>]*>(.*?)<\/a:t>/g)].map(
+              (m) => m[1]
+            );
+            if (matches.length) slidesText.push(matches.join(' '));
+          }
+          document.getElementById('studyRawText').value =
+            slidesText.join('\n') || `Loaded PowerPoint deck: ${file.name}`;
+        } else {
+          document.getElementById(
+            'studyRawText'
+          ).value = `Attached visual/file: ${file.name}. Add any typed headings or key equations alongside it to refine your revision sheet.`;
+        }
+        generateStudySummary();
+      }
+
+      function loadSampleStudyNotes() {
+        document.getElementById(
+          'studyRawText'
+        ).value = `Supply and Demand Equilibrium: Price adjusts until quantity demanded equals quantity supplied. A price ceiling below equilibrium creates a shortage because Qd > Qs. Price elasticity of demand measures responsiveness of quantity demanded to a price change. Key formula: PED = (% Change in Quantity Demanded) / (% Change in Price). Focus on graph shifts, determinants of elasticity, and real-world policy impacts.`;
+        generateStudySummary();
+      }
+
+      function generateStudySummary() {
+        const raw = document.getElementById('studyRawText').value.trim();
+        if (!raw) {
+          showToast('Paste notes or upload a file first.');
+          return;
+        }
+        const sentences = raw
+          .split(/[.!?\n]+/)
+          .map((s) => s.trim())
+          .filter((s) => s.length > 12);
+        const mainPoints = sentences.slice(0, 4).map((s) => s);
+        if (!mainPoints.length)
+          mainPoints.push(
+            'Core concepts extracted from uploaded material.',
+            'Review definitions, laws, and step-by-step examples.'
+          );
+
+        const memorize = [
+          'Exact key terms, definitions, and core formulas/equations from the notes.',
+          'Required units, symbols, and exceptions to general rules.',
+          'Cause-and-effect chains needed for 2-mark and 4-mark answers.',
+        ];
+
+        const focus = [
+          'Practice applying the main concepts to unseen exam scenarios.',
+          'Check graph labels, axes, and step order before finalizing answers.',
+          'Test yourself via active recall without looking at the page.',
+        ];
+
+        state.lastStudySummary = { mainPoints, memorize, focus };
+        document.getElementById('outMainPoints').innerHTML = mainPoints
+          .map((x) => `<li>${x}</li>`)
+          .join('');
+        document.getElementById('outMemorize').innerHTML = memorize
+          .map((x) => `<li>${x}</li>`)
+          .join('');
+        document.getElementById('outFocus').innerHTML = focus
+          .map((x) => `<li>${x}</li>`)
+          .join('');
+        document.getElementById('studyGuideResult').classList.remove('hidden');
+        awardXP(120, 'study_builder');
+      }
+
+      function downloadStudyGuidePDF() {
+        if (!state.lastStudySummary) generateStudySummary();
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        let y = 18;
+        doc.setFontSize(16);
+        doc.text('apex-revisonUs — Revision Study Guide', 14, y);
+        y += 10;
+        doc.setFontSize(10);
+        doc.text(
+          `Country: ${
+            getCountryObj().name
+          } | Stage: ${state.stage.toUpperCase()}`,
+          14,
+          y
+        );
+        y += 10;
+
+        const addSection = (heading, items) => {
+          doc.setFontSize(12);
+          doc.text(heading, 14, y);
+          y += 6;
+          doc.setFontSize(10);
+          items.forEach((item) => {
+            const lines = doc.splitTextToSize(`• ${item}`, 180);
+            lines.forEach((line) => {
+              if (y > 275) {
+                doc.addPage();
+                y = 18;
+              }
+              doc.text(line, 16, y);
+              y += 5.5;
+            });
+          });
+          y += 4;
+        };
+
+        addSection('1. Main Points', state.lastStudySummary.mainPoints);
+        addSection('2. What to Memorize', state.lastStudySummary.memorize);
+        addSection('3. What to Focus On & Study', state.lastStudySummary.focus);
+
+        doc.save('apex-revisonUs-study-guide.pdf');
+        awardXP(120, 'pdf_exporter');
+      }
+
+      // BADGES
+      function renderBadges() {
+        updateXPDisplay();
+        document.getElementById('badgesGrid').innerHTML = BADGES_CATALOG.map(
+          (b) => {
+            const unlocked = state.unlockedBadges.includes(b.id);
+            return `
+          <div class="apex-soft rounded-2xl p-4 space-y-2 ${
+            unlocked ? '' : 'opacity-55'
+          }">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+                unlocked ? 'apex-btn-primary' : 'apex-card'
+              }">${unlocked ? 'UNLOCKED' : 'LOCKED'}</span>
+              <span class="text-xs font-extrabold">+${b.xp} XP</span>
+            </div>
+            <div class="font-extrabold text-sm">${b.name}</div>
+            <p class="text-xs apex-muted">${b.desc}</p>
+          </div>
+        `;
+          }
+        ).join('');
+      }
+
+      // AI BOT
+      function toggleAiChat() {
+        document.getElementById('aiChatWindow').classList.toggle('hidden');
+        lucide.createIcons();
+      }
+
+      function sendAiMessage(e) {
+        e.preventDefault();
+        const input = document.getElementById('aiInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const box = document.getElementById('aiMessages');
+        box.innerHTML += `<div class="apex-btn-primary rounded-2xl p-2.5 ml-6 font-medium">${text}</div>`;
+        input.value = '';
+
+        const c = getCountryObj();
+        const reply = `For <strong>${
+          state.activeSubject || 'your subject'
+        }</strong> in <strong>${c.name}</strong> (${
+          state.stage
+        }): break "${text}" into (1) core rule/formula, (2) step-by-step working with units, and (3) one real-world or evaluation point if worth 4+ marks.`;
+        box.innerHTML += `<div class="apex-soft rounded-2xl p-3 mr-4 leading-relaxed">${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+        awardXP(75, 'ai_asker');
+      }
+
+      // INIT
+      renderCountries();
+      selectCountry('QA');
+      applyThemeOnly('theme-hot-pink-orange');
+      selectStage('high');
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
